@@ -373,10 +373,12 @@ async function copyReport(){const t=document.getElementById('report').innerText|
 const BACKUP_FORMAT='noah-knowledge-center-backup';const BACKUP_FORMAT_VERSION=2;
 const SUPPORTED_FORMAT_VERSIONS=[2];
 function detectBackup(data){
- if(data&&typeof data==='object'&&!Array.isArray(data)&&(data.format===BACKUP_FORMAT||data.formatVersion!=null)){
+ if(data&&typeof data==='object'&&!Array.isArray(data)&&(Object.prototype.hasOwnProperty.call(data,'format')||data.formatVersion!=null)){
+  if(data.format!==BACKUP_FORMAT)
+   return{docs:null,isNew:false,error:'Định dạng sao lưu không rõ (format: '+String(JSON.stringify(data.format)).slice(0,80)+'). Khi file đã có trường format, NOAH chỉ chấp nhận đúng định dạng "'+BACKUP_FORMAT+'" kèm phiên bản định dạng được hỗ trợ; định dạng không rõ không được nhận nhầm là sao lưu cũ'};
   if(!SUPPORTED_FORMAT_VERSIONS.includes(data.formatVersion))
    return{docs:null,isNew:false,error:'Phiên bản định dạng sao lưu chưa được hỗ trợ (formatVersion: '+JSON.stringify(data.formatVersion==null?'thiếu':data.formatVersion)+'). NOAH chỉ chấp nhận phiên bản định dạng '+SUPPORTED_FORMAT_VERSIONS.join(', ')+' hoặc sao lưu cũ không có dấu định dạng; không tự coi phiên bản lạ là V2'};
-  if(data.format===BACKUP_FORMAT&&Array.isArray(data.docs))
+  if(Array.isArray(data.docs))
    return{docs:data.docs,isNew:true,formatVersion:data.formatVersion};
   return{docs:null,isNew:false,error:'file sao lưu không đúng cấu trúc gói sao lưu NOAH (thiếu danh sách tài liệu)'}}
 
