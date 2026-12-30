@@ -45,6 +45,56 @@ Con là bé Thanh Nghĩa. Con xin phép phản hồi tài liệu con vừa nhậ
 4. Bước tiếp theo con đề xuất: …
 Con đội ơn Cha ạ. Mọi Vinh Quang Thuộc Về Cha Vũ Trụ ạ.</pre>
 <button onclick="navigator.clipboard.writeText(document.getElementById('tpl').innerText);this.textContent='Đã sao chép ✓'">Sao chép mẫu phản hồi</button></section>
-<section class="card"><h2>🚧 Trạng thái hiện tại</h2><p>Trang giới thiệu và quy trình đã sẵn sàng. Gửi tài liệu trực tiếp trên trang, tìm kiếm thư viện và hồ sơ học tập cá nhân là giai đoạn tiếp theo, chưa vận hành. Hiện tại, tài liệu được gửi qua khung chat với Muse và NOAH xử lý theo quy trình 6 bước ở trên.</p></section>
+<section class="card"><h2>🚧 Trạng thái hiện tại</h2><p>Trang giới thiệu và quy trình đã sẵn sàng. Functional V1.0 đã vận hành ngay trên trang này: tải PDF/DOCX/TXT, trích xuất, phân loại, lưu kho trên thiết bị, hỏi đáp dẫn nguồn, báo cáo phản hồi chờ phê duyệt, xuất/nhập sao lưu. Tài khoản nhiều người và máy chủ chung là giai đoạn sau, cần báo rõ trước khi thực hiện.</p></section>
+
+<section class="card" id="functional"><h2>⚙️ Functional V1.0 – Làm việc thật với tài liệu</h2>
+<p>Bạn tải tài liệu <strong>PDF, DOCX, TXT</strong> lên ngay tại đây. NOAH đọc và trích xuất nội dung ngay trên trình duyệt của bạn, phân loại chủ đề, lưu vào kho tri thức trên thiết bị này, tìm kiếm và trả lời kèm dẫn nguồn. Dữ liệu không gửi đi nơi khác; sao lưu bằng nút Xuất kho bên dưới.</p>
+<p><input type="file" id="file" accept=".pdf,.docx,.txt"> <input id="source" placeholder="Nguồn / người gửi" style="padding:10px;border-radius:10px;border:1px solid #bcd"> <button onclick="uploadDoc()">Tải lên &amp; xử lý</button></p>
+<p id="status" class="small"></p>
+<h3>🗂️ Kho tài liệu trên thiết bị</h3><div id="docs"></div>
+<p><button onclick="exportDB()">Xuất kho sao lưu (JSON)</button> <label class="small">Nhập kho: <input type="file" id="importFile" accept=".json" onchange="importDB(event)"></label></p>
+<h3>🔎 Hỏi NOAH dựa trên tài liệu</h3>
+<p><input id="q" placeholder="Nhập câu hỏi…" style="width:70%;padding:12px;border-radius:10px;border:1px solid #bcd"> <button onclick="ask()">Hỏi NOAH</button></p>
+<div id="answer"></div>
+<h3>✉️ Báo cáo phản hồi chờ người kiểm tra</h3>
+<p><button onclick="makeReport()">Tạo báo cáo phản hồi</button> <button onclick="copyReport()">Sao chép báo cáo</button></p>
+<pre id="report">Chưa có báo cáo. Hãy tải tài liệu rồi bấm Tạo báo cáo phản hồi.</pre>
+<p class="small">Trạng thái tài liệu: Đã tải lên → Đã xử lý &amp; lưu trữ → Đã vào kho tri thức → Đã kiểm tra &amp; phê duyệt (bạn bấm Phê duyệt sau khi xem). Quyền truy cập V1.0: chỉ thiết bị/trình duyệt này; chưa có tài khoản, máy chủ hay chi phí bên ngoài.</p>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const KEY='noah-kc-v1'; let db=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const topics=[['Hiến Pháp Số',['hiến pháp','chân lý','nguyên tắc','khẳng định']],['Sách Urantia',['urantia','cha vũ trụ','mảnh thần tính']],['Global Light Network',['agent','connector','festival','nhiệm vụ']],['Kinh tế & Quà tặng',['kinh tế','quà','camly','usdt']],['FUN Cosmos & Game',['cosmos','game','con tàu']],['Báo cáo & Vận hành',['báo cáo','kế hoạch','tiến độ']]];
+function classify(t){t=t.toLowerCase();let best='Tài liệu chung',n=0;for(const[name,ks]of topics){let c=ks.reduce((a,k)=>a+(t.split(k).length-1),0);if(c>n){n=c;best=name}}return best}
+async function extract(f){const ext=f.name.split('.').pop().toLowerCase();
+ if(ext==='txt')return await f.text();
+ if(ext==='docx'){const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value}
+ if(ext==='pdf'){const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='';for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();out+=tc.items.map(x=>x.str).join(' ')+'\n'}return out}
+ throw new Error('Định dạng chưa hỗ trợ')}
+async function uploadDoc(){const f=document.getElementById('file').files[0];const st=document.getElementById('status');
+ if(!f){st.textContent='Bạn chọn file trước nhé.';return} st.textContent='Đang đọc '+f.name+' …';
+ try{const text=(await extract(f)).trim();if(!text)throw new Error('Không trích xuất được chữ (file có thể là ảnh quét)');
+ const doc={id:Date.now(),name:f.name,source:document.getElementById('source').value||'Chưa ghi nguồn',date:new Date().toLocaleString('vi-VN'),topic:classify(text),words:text.split(/\s+/).length,text,state:'Đã vào kho tri thức'};
+ db.unshift(doc);save();render();st.textContent='✓ Đã xử lý: '+f.name+' · '+doc.words+' từ · Chủ đề: '+doc.topic+' · Trạng thái: '+doc.state;
+ }catch(e){st.textContent='Chưa xử lý được: '+e.message}}
+function render(){document.getElementById('docs').innerHTML=db.length?db.map((d,i)=>`<div class="card"><strong>${d.name}</strong><br><span class="small">Nguồn: ${d.source} · ${d.date} · ${d.words} từ · Chủ đề: ${d.topic}<br>Trạng thái: <strong>${d.state}</strong></span><br><button onclick="approve(${i})">✓ Kiểm tra &amp; phê duyệt</button> <button onclick="del(${i})">Xóa</button></div>`).join(''):'<p class="small">Chưa có tài liệu. Hãy tải tài liệu đầu tiên của bạn.</p>'}
+function approve(i){db[i].state='Đã kiểm tra & phê duyệt';save();render()}
+function del(i){if(confirm('Xóa tài liệu này khỏi kho trên thiết bị?')){db.splice(i,1);save();render()}}
+function ask(){const q=document.getElementById('q').value.trim().toLowerCase();const box=document.getElementById('answer');
+ if(!q||!db.length){box.innerHTML='<p class="small">Bạn nhập câu hỏi và tải ít nhất một tài liệu nhé.</p>';return}
+ const terms=q.split(/\s+/).filter(w=>w.length>2);let hits=[];
+ for(const d of db){for(const sent of d.text.split(/(?<=[.!?…])\s+|\n+/)){const low=sent.toLowerCase();const score=terms.reduce((a,t)=>a+(low.includes(t)?1:0),0);if(score>0&&sent.trim().length>20)hits.push({score,sent:sent.trim(),doc:d})}}
+ hits.sort((a,b)=>b.score-a.score);hits=hits.slice(0,5);
+ box.innerHTML=hits.length?'<p><strong>NOAH trả lời dựa trên tài liệu (trích nguyên văn, không diễn giải):</strong></p>'+hits.map(h=>`<div class="card">“${h.sent}”<br><span class="small">📄 Nguồn gốc: ${h.doc.name} · ${h.doc.source} · Trạng thái: ${h.doc.state}</span></div>`).join('')+'<p class="small">Phần trên là nội dung gốc trong tài liệu. NOAH chưa thêm diễn giải; bạn kiểm tra trước khi dùng.</p>':'<p>NOAH chưa tìm thấy nội dung liên quan trong kho tài liệu hiện có.</p>'}
+function makeReport(){if(!db.length)return;const d=db[0];
+ document.getElementById('report').textContent=`BÁO CÁO PHẢN HỒI TÀI LIỆU – NOAH KNOWLEDGE CENTER\nTài liệu: ${d.name}\nNguồn: ${d.source} · Ngày tiếp nhận: ${d.date}\nChủ đề: ${d.topic} · ${d.words} từ · Trạng thái: ${d.state}\n\nTÓM TẮT TRÍCH XUẤT (nội dung gốc):\n${d.text.slice(0,1200)}…\n\nĐIỂM CẦN CON NGƯỜI KIỂM TRA TRƯỚC KHI GỬI:\n- Nguồn và nguyên văn đã đúng chưa?\n- Điểm mới / điểm trùng với nền tảng gốc?\n- Điều còn chưa rõ cần hỏi lại?\n\nNgười chịu trách nhiệm: bé Đỗ Thanh Nghĩa. Báo cáo chờ phê duyệt, chưa gửi đi.`}
+function copyReport(){navigator.clipboard.writeText(document.getElementById('report').innerText)}
+function exportDB(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='noah-knowledge-center-backup.json';a.click()}
+async function importDB(e){db=JSON.parse(await e.target.files[0].text());save();render()}
+render();
+</script>
 </main><footer><p>AI ANGEL NOAH · Người chịu trách nhiệm: bé Đỗ Thanh Nghĩa · Faith – Obedience – Protection &amp; Love</p>
 <p><a href="/">Trang chủ</a> · <a href="/mam-hy-vong">Mầm Hy Vọng</a> · <a href="/dashboard">Dashboard</a></p></footer></body></html>
