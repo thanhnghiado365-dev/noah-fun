@@ -162,7 +162,7 @@ const sourceLinkStatus=d=>{if(!d.sourceLink||!sourceLinkLabel(d))return'';
   :'liên kết nguồn: chưa có trong kho (chưa đối chiếu được)';
  return 'liên kết nguồn: ghi tự do, chưa đối chiếu trong kho'};
 const sourceLinkText=d=>sourceLinkLabel(d)?sourceLinkLabel(d)+' ('+sourceLinkStatus(d)+')':'';
-const sourceLinkCaution=d=>(d.type&&d.type!=='Nguyên văn'&&!sourceLinkLabel(d))?'⚠️ Bản '+d.type.toLowerCase()+' này chưa liên kết tài liệu gốc — cần bổ sung liên kết nguồn gốc để đối chiếu.':'';
+const sourceLinkCaution=d=>(d.type&&d.type!=='Nguyên văn'&&!sourceLinkLabel(d))?'⚠️ Tài liệu dạng '+d.type.toLowerCase()+' này chưa liên kết tài liệu gốc — cần bổ sung liên kết nguồn gốc để đối chiếu.':'';
 const unverifiedNote=d=>isApproved(d)?'':'⚠️ Tài liệu chưa được con người kiểm tra/phê duyệt lưu trữ trên thiết bị này — nội dung có thể chưa đầy đủ hoặc chưa kiểm chứng.';
 const approvalNote=d=>isApproved(d)?'Phê duyệt lưu trữ trên thiết bị này chỉ xác nhận con người đã kiểm tra tài liệu trên thiết bị này, chưa phải xác thực độc lập và không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật.':'';
 const integrityNote=d=>d.integrityWarning?'⚠️ Vân tay không khớp — nội dung có thể đã bị thay đổi ngoài hệ thống. NOAH giữ nguyên dữ liệu, không tự cấp vân tay mới; bạn hãy đối chiếu bản gốc/sao lưu trước khi dùng.':'';
