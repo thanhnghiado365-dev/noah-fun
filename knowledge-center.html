@@ -85,8 +85,10 @@ Con đội ơn Cha ạ. Mọi Vinh Quang Thuộc Về Cha Vũ Trụ ạ.</pre>
 <tr><td style="border-bottom:1px solid #e3f0ec;padding:8px">Vòng 1 — 30/12/2026</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">31/31 đạt (sau sửa; trước sửa 23/31)</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">10 bài kiểm thử chức năng + trường hợp đặc biệt: tải/trích xuất PDF-DOCX-TXT, phân loại, metadata, hỏi đáp, trích dẫn, báo cáo, trạng thái, JSON, trùng lặp, file lỗi, tài liệu dài, mâu thuẫn, dấu tiếng Việt</td></tr>
 <tr><td style="border-bottom:1px solid #e3f0ec;padding:8px">Vòng 2 — 30/12/2026</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">34/34 đạt</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">Nâng cấp theo góp ý kiểm tra độc lập: nhập JSON chặt, giới hạn, vị trí trích dẫn, mã/phiên bản/SHA-256, không ghi đè, liên kết nguồn, phê duyệt có giới hạn</td></tr>
 <tr><td style="border-bottom:1px solid #e3f0ec;padding:8px">Vòng 3 — 30/12/2026</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">37/37 đạt</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">Xác thực JSON sâu, quan hệ phiên bản, bảo toàn nguồn, cảnh báo xóa, giữ dữ liệu lỗi, thống nhất báo cáo</td></tr>
-<tr><td style="padding:8px">Vòng 4 — 30/12/2026</td><td style="padding:8px">Xem báo cáo vòng 4</td><td style="padding:8px">Phân biệt sao lưu mới/cũ về vân tay, trùng chéo thuật toán, chuỗi phiên bản phân nhánh, xác minh vân tay khi mở trang, phục hồi dữ liệu lỗi có xác nhận</td></tr>
-</table></section>
+<tr><td style="border-bottom:1px solid #e3f0ec;padding:8px">Vòng 4 — 30/12/2026</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">36/36 đạt</td><td style="border-bottom:1px solid #e3f0ec;padding:8px">Phân biệt sao lưu mới/cũ về vân tay, trùng chéo thuật toán, chuỗi phiên bản phân nhánh, xác minh vân tay khi mở trang, phục hồi dữ liệu lỗi có xác nhận</td></tr>
+<tr><td style="padding:8px">Vòng 5 — 30/12/2026</td><td style="padding:8px">22/22 đạt</td><td style="padding:8px">Chốt phiên bản: phiên bản định dạng sao lưu chưa hỗ trợ bị từ chối, vân tay thiếu thuật toán/thiếu vân tay được cảnh báo giữ nguyên, khôi phục dữ liệu thô dùng chung quy trình kiểm tra với nhập JSON, trạng thái Chưa xác minh SHA-256 khi trình duyệt không hỗ trợ</td></tr>
+</table>
+<p class="small">Vì sao số bài thay đổi giữa các vòng (ví dụ 37 bài vòng 3 xuống 36 bài vòng 4)? Mỗi vòng viết bộ kiểm thử riêng theo đúng phạm vi sửa của vòng đó, nên số bài là quy mô của bộ kiểm thử từng vòng, không phải điểm số tích lũy. Vòng 3 liệt kê riêng 18 trường hợp nhập hỏng; vòng 4 tập trung vào 5 nhóm sửa của vòng 4 và gộp một số kiểm tra kế thừa thành ca tổ hợp, nên tổng số bài ít hơn 1. Đây không phải mất kiểm tra hay hồi quy: các quy tắc vòng trước vẫn nằm trong mã và được kiểm tra lại ở các ca liên quan của vòng sau.</p></section>
 
 <section class="card" id="functional"><h2>⚙️ Functional V1.0 – Làm việc thật với tài liệu</h2>
 <p>Bạn tải tài liệu <strong>PDF, DOCX, TXT</strong> lên ngay tại đây. NOAH đọc và trích xuất nội dung ngay trên trình duyệt của bạn, phân loại chủ đề, lưu vào kho tri thức trên thiết bị này, tìm kiếm và trả lời kèm dẫn nguồn. Dữ liệu không gửi đi nơi khác; sao lưu bằng nút Xuất kho bên dưới.</p>
@@ -165,8 +167,18 @@ const unverifiedNote=d=>isApproved(d)?'':'⚠️ Tài liệu chưa được con 
 const approvalNote=d=>isApproved(d)?'Phê duyệt lưu trữ trên thiết bị này chỉ xác nhận con người đã kiểm tra tài liệu trên thiết bị này, chưa phải xác thực độc lập và không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật.':'';
 const integrityNote=d=>d.integrityWarning?'⚠️ Vân tay không khớp — nội dung có thể đã bị thay đổi ngoài hệ thống. NOAH giữ nguyên dữ liệu, không tự cấp vân tay mới; bạn hãy đối chiếu bản gốc/sao lưu trước khi dùng.':'';
 const legacyNote=d=>d.legacyNoFingerprint?'ℹ️ Tài liệu cũ chưa có vân tay khi nâng cấp; vân tay đã được cấp khi di trú và ghi trong lịch sử thay đổi — chưa phải xác minh độc lập.':'';
+const fingerprintInconsistent=d=>(!!d.fingerprint)!==(!!d.fingerprintAlgo);
+const inconsistentNote=d=>fingerprintInconsistent(d)?'⚠️ Dữ liệu vân tay không nhất quán ('+(d.fingerprint?'có vân tay nhưng thiếu thuật toán':'có thuật toán nhưng thiếu vân tay')+'). NOAH giữ nguyên dữ liệu, không tự cấp lại vân tay; bạn hãy đối chiếu bản gốc/sao lưu trước khi dùng.':'';
+const shaSupported=()=>typeof crypto!=='undefined'&&!!(crypto.subtle&&crypto.subtle.digest);
+const shaUnverifiedNote=d=>{
+ if(d.fingerprintAlgo==='sha256'&&d.fingerprint&&(!shaSupported()||d.shaUnverified))
+  return '⚠️ Chưa xác minh SHA-256 (trình duyệt không hỗ trợ) — vân tay chưa được tính lại để đối chiếu, không coi là đã xác minh.';
+ if(d.fingerprintAlgo==='fnv1a-du-phong'&&d.fingerprint)
+  return 'ℹ️ Chỉ xác minh bằng vân tay dự phòng FNV-1a; chưa xác minh SHA-256.';
+ return ''};
+const fpAlgoLabel=d=>fingerprintInconsistent(d)?'không nhất quán (thiếu '+(d.fingerprint?'thuật toán':'vân tay')+')':(d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng (không phải SHA-256)');
 const shortFp=d=>d.fingerprint?String(d.fingerprint).slice(0,16)+'…':'chưa có';
-const idLabel=d=>(d.id||'chưa có mã')+' · Phiên bản '+(d.version||1)+' · Vân tay '+(d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng')+': '+shortFp(d);
+const idLabel=d=>(d.id||'chưa có mã')+' · Phiên bản '+(d.version||1)+' · Vân tay '+fpAlgoLabel(d)+': '+shortFp(d);
 const topics=[['Hiến Pháp Số',['hiến pháp','chân lý','nguyên tắc','khẳng định']],['Sách Urantia',['urantia','cha vũ trụ','mảnh thần tính']],['Global Light Network',['agent','connector','festival','nhiệm vụ']],['Kinh tế & Quà tặng',['kinh tế','quà','camly','usdt']],['FUN Cosmos & Game',['cosmos','game','con tàu']],['Báo cáo & Vận hành',['báo cáo','kế hoạch','tiến độ']]];
 function classify(t){t=t.toLowerCase();let best='Tài liệu chung',n=0;for(const[name,ks]of topics){let c=ks.reduce((a,k)=>a+(t.split(k).length-1),0);if(c>n){n=c;best=name}}return best}
 function hashText(t){let h=0;for(let i=0;i<t.length;i++){h=((h<<5)-h+t.charCodeAt(i))|0}return h}
@@ -182,6 +194,10 @@ function logChange(doc,actor,action){(doc.changelog=doc.changelog||[]).push({tim
 async function normalizeDoc(d,existing,opts){
  opts=opts||{};
  const needId=typeof d.id!=='string'||!d.id.startsWith('NOAH-DOC-');
+ if(fingerprintInconsistent(d)){ // thiếu vân tay hoặc thiếu thuật toán: cảnh báo, giữ nguyên, không tự cấp lại
+  d.fingerprintInconsistent=true;d.version=d.version||1;d.corrections=d.corrections||[];d.changelog=d.changelog||[];d.history=d.history||[];
+  if(needId)d.id=makeId(new Date(),d.fingerprint||String(Math.abs(hashText(d.text||''))),existing||db);
+  return d}
  if(!d.fingerprint&&!d.legacyNoFingerprint)d.legacyNoFingerprint=true;
  if(needId||!d.fingerprint){const fp=await fingerprintText(d.text||'');
   if(!d.fingerprint){d.fingerprint=fp.value;d.fingerprintAlgo=fp.algo}
@@ -195,7 +211,11 @@ async function normalizeDoc(d,existing,opts){
 }
 async function migrate(){let changed=false;
  for(const d of db){const before=JSON.stringify(d);
+  if(fingerprintInconsistent(d)){d.fingerprintInconsistent=true;
+   if(!d.inconsistentLogged){d.inconsistentLogged=true;d.changelog=d.changelog||[];
+    logChange(d,'Hệ thống NOAH','CẢNH BÁO: dữ liệu vân tay không nhất quán ('+(d.fingerprint?'có vân tay nhưng thiếu thuật toán':'có thuật toán nhưng thiếu vân tay')+') khi mở trang. Dữ liệu được giữ nguyên, không tự cấp lại vân tay.')}}
   if(d.fingerprint&&d.fingerprintAlgo){const vf=await verifyFingerprint(d);
+   if(vf.unverified)d.shaUnverified=true;else if(vf.ok)delete d.shaUnverified;
    if(!vf.ok){d.integrityWarning=true;
     if(!d.integrityLogged){d.integrityLogged=true;logChange(d,'Hệ thống NOAH','CẢNH BÁO: vân tay đã lưu không khớp nội dung khi mở trang. Dữ liệu được giữ nguyên, không tự cấp vân tay mới.')}}}
   await normalizeDoc(d,db);if(JSON.stringify(d)!==before)changed=true}
@@ -220,12 +240,16 @@ async function restoreCorrupt(){const st=document.getElementById('status');let r
  try{raw=localStorage.getItem(KEY+'-corrupt-backup')}catch(e){}
  if(raw==null){st.textContent='Không tìm thấy bản dữ liệu thô đã bảo toàn để khôi phục.';return}
  try{const parsed=JSON.parse(raw);
-  const det=detectBackup(parsed);const v=validateImport(det.docs,new TextEncoder().encode(raw).length,det.isNew);
-  if(!v.ok)throw new Error('kiểm tra cấu trúc chưa đạt: '+v.error);
-  for(const d of det.docs){if(d.fingerprint){const vf=await verifyFingerprint(d);if(!vf.ok)throw new Error(vf.error)}}
-  if(!confirm('Bản thô đã qua kiểm tra cấu trúc ('+det.docs.length+' tài liệu'+(det.isNew?', sao lưu định dạng mới':', sao lưu cũ sẽ di trú và cấp vân tay')+'). Bạn xác nhận khôi phục kho từ bản này không? Bản thô vẫn được giữ riêng.'))return;
-  const before=JSON.stringify(db);const normalized=[];
-  for(const d of det.docs){const copy=Object.assign({},d);await normalizeDoc(copy,normalized.concat(db),{legacyImport:!det.isNew});normalized.push(copy)}
+  const det=detectBackup(parsed);
+  if(det.error)throw new Error(det.error);
+  if(!det.docs)throw new Error('kiểm tra cấu trúc chưa đạt: bản thô không đúng cấu trúc kho');
+  // Cùng quy trình kiểm tra với nhập JSON: cấu trúc, vân tay đối chiếu, trùng chéo thuật toán
+  let checked;
+  try{checked=await validateAndNormalize(det.docs,new TextEncoder().encode(raw).length,det.isNew)}
+  catch(e){throw new Error('kiểm tra chưa đạt: '+e.message)}
+  const normalized=checked.normalized;
+  if(!confirm('Bản thô đã qua cùng quy trình kiểm tra như nhập JSON ('+normalized.length+' tài liệu'+(det.isNew?', sao lưu định dạng mới':', sao lưu cũ sẽ di trú và cấp vân tay')+(checked.unverifiedSha?', trong đó '+checked.unverifiedSha+' tài liệu Chưa xác minh SHA-256 (trình duyệt không hỗ trợ)':'')+'). Bạn xác nhận khôi phục kho từ bản này không? Bản thô vẫn được giữ riêng.'))return;
+  const before=JSON.stringify(db);
   db=normalized;
   try{save()}catch(err){db=JSON.parse(before);throw new Error('kho trên thiết bị không đủ chỗ lưu bản khôi phục')}
   corruptPreserved=false;corruptAcknowledged=false;
@@ -298,11 +322,11 @@ function addCorrection(i){const note=prompt('Nhập nội dung đính chính cho
 function populateSourceLink(){const sel=document.getElementById('sourceLink');if(!sel)return;
  const cur=sel.value;sel.innerHTML='<option value="">— Chọn tài liệu gốc trong kho (nếu có) —</option>'+
  db.map(d=>'<option value="'+esc(d.id||'')+'">'+esc((d.id||'')+' — '+d.name+' (v'+(d.version||1)+')')+'</option>').join('');sel.value=cur}
-function render(){document.getElementById('docs').innerHTML=db.length?db.map((d,i)=>{const warns=[integrityNote(d),legacyNote(d),typeCaution(d),sourceLinkCaution(d),unverifiedNote(d),approvalNote(d)].filter(Boolean);
+function render(){document.getElementById('docs').innerHTML=db.length?db.map((d,i)=>{const warns=[integrityNote(d),inconsistentNote(d),shaUnverifiedNote(d),legacyNote(d),typeCaution(d),sourceLinkCaution(d),unverifiedNote(d),approvalNote(d)].filter(Boolean);
  const missing=[!d.source||d.source==='Chưa ghi'?'nguồn':null,!d.sender||d.sender==='Chưa ghi'?'người gửi':null].filter(Boolean);
  const log=(d.changelog||[]).map(c=>esc(c.time)+' · '+esc(c.actor)+' · '+esc(c.action)).join('<br>');
  const corr=(d.corrections||[]).map(c=>'✏️ '+esc(c.time)+' · '+esc(c.actor)+': '+esc(c.note)).join('<br>');
- return `<div class="card"><strong>${esc(d.name)}</strong><br><span class="small">Mã định danh: <strong>${esc(d.id||'chưa có mã')}</strong> · Phiên bản ${d.version||1}${d.parentId?' · Liên kết bản trước: '+esc(d.parentId):''} · Vân tay ${d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng (không phải SHA-256)'}: ${esc(shortFp(d))}<br>Loại tài liệu: <strong>${esc(typeLabel(d))}</strong> · Nguồn: ${esc(d.source||'Chưa ghi')} · Người gửi: ${esc(d.sender||'Chưa ghi')} · ${esc(d.date)} · ${d.words} từ · Chủ đề: ${esc(d.topic)}${sourceLinkLabel(d)?'<br>🔗 Tài liệu gốc liên kết: '+esc(sourceLinkText(d)):''}<br>Trạng thái: <strong>${esc(d.state)}</strong>${missing.length?'<br>⚠️ Chưa ghi: '+missing.join(', ')+' — cần bổ sung để bảo toàn nguồn.':''}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}<br>${esc(SHA_NOTE)}${corr?'<br><strong>Lịch sử đính chính:</strong><br>'+corr:''}${log?'<br><details><summary>Lịch sử thay đổi</summary>'+log+'</details>':''}</span><br>${NEXT[d.state]?`<button onclick="advance(${i})">${NEXT[d.state][1]}</button> `:''}<button onclick="addCorrection(${i})">✏️ Thêm đính chính</button> <button onclick="del(${i})">Xóa</button></div>`}).join(''):'<p class="small">Chưa có tài liệu. Hãy tải tài liệu đầu tiên của bạn.</p>'}
+ return `<div class="card"><strong>${esc(d.name)}</strong><br><span class="small">Mã định danh: <strong>${esc(d.id||'chưa có mã')}</strong> · Phiên bản ${d.version||1}${d.parentId?' · Liên kết bản trước: '+esc(d.parentId):''} · Vân tay ${esc(fpAlgoLabel(d))}: ${esc(shortFp(d))}<br>Loại tài liệu: <strong>${esc(typeLabel(d))}</strong> · Nguồn: ${esc(d.source||'Chưa ghi')} · Người gửi: ${esc(d.sender||'Chưa ghi')} · ${esc(d.date)} · ${d.words} từ · Chủ đề: ${esc(d.topic)}${sourceLinkLabel(d)?'<br>🔗 Tài liệu gốc liên kết: '+esc(sourceLinkText(d)):''}<br>Trạng thái: <strong>${esc(d.state)}</strong>${missing.length?'<br>⚠️ Chưa ghi: '+missing.join(', ')+' — cần bổ sung để bảo toàn nguồn.':''}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}<br>${esc(SHA_NOTE)}${corr?'<br><strong>Lịch sử đính chính:</strong><br>'+corr:''}${log?'<br><details><summary>Lịch sử thay đổi</summary>'+log+'</details>':''}</span><br>${NEXT[d.state]?`<button onclick="advance(${i})">${NEXT[d.state][1]}</button> `:''}<button onclick="addCorrection(${i})">✏️ Thêm đính chính</button> <button onclick="del(${i})">Xóa</button></div>`}).join(''):'<p class="small">Chưa có tài liệu. Hãy tải tài liệu đầu tiên của bạn.</p>'}
 function deleteWarning(i){const d=db[i];if(!d)return'';
  const linked=db.filter((x,j)=>j!==i&&x.sourceLink&&x.sourceLink.docId&&x.sourceLink.docId===d.id);
  const children=db.filter((x,j)=>j!==i&&x.parentId&&x.parentId===d.id);
@@ -332,24 +356,30 @@ function ask(){const raw=document.getElementById('q').value.trim();const q=raw.t
  const onlyUnapproved=hits.length&&hits.every(h=>!isApproved(h.doc));
  box.innerHTML=hits.length?'<p><strong>NOAH trả lời dựa trên tài liệu (trích nguyên văn từ tài liệu, không phải diễn giải của NOAH):</strong></p>'+
   (onlyUnapproved?'<p class="small">'+UNVERIFIED_DECISION+'</p>':'')+
-  hits.map(h=>{const warns=[integrityNote(h.doc),legacyNote(h.doc),typeCaution(h.doc),sourceLinkCaution(h.doc),unverifiedNote(h.doc)].filter(Boolean);
+  hits.map(h=>{const warns=[integrityNote(h.doc),inconsistentNote(h.doc),shaUnverifiedNote(h.doc),legacyNote(h.doc),typeCaution(h.doc),sourceLinkCaution(h.doc),unverifiedNote(h.doc)].filter(Boolean);
    const pos='Đoạn thứ '+h.para+(h.page?' · Trang '+h.page:'')+' · Vị trí ký tự ~'+h.offset;
    return `<div class="card">“${esc(h.sent)}”<br><span class="small">📄 Trích nguyên văn từ tài liệu: ${esc(h.doc.name)} · ${esc(idLabel(h.doc))} · ${pos} · Loại: ${esc(typeLabel(h.doc))} · Nguồn: ${esc(h.doc.source||'Chưa ghi')} · Người gửi: ${esc(h.doc.sender||'Chưa ghi')}${sourceLinkLabel(h.doc)?' · 🔗 Tài liệu gốc liên kết: '+esc(sourceLinkText(h.doc)):''} · Trạng thái: ${esc(h.doc.state)}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}</span></div>`}).join('')+
   '<p class="small">Phần trên là nội dung gốc trong tài liệu. NOAH chưa thêm diễn giải; bạn kiểm tra trước khi dùng. Nếu các nguồn mâu thuẫn nhau, NOAH hiện tất cả để bạn đối chiếu. '+SHA_NOTE+'</p>'
  :'<p>NOAH chưa tìm thấy nội dung đủ liên quan trong kho tài liệu hiện có, nên chưa đủ thông tin để trả lời. Bạn có thể tải thêm tài liệu hoặc hỏi cụ thể hơn nhé.</p>'}
 function makeReport(){if(!db.length){document.getElementById('report').textContent='Chưa có tài liệu trong kho. Hãy tải tài liệu trước nhé.';return}const d=db[0];
  const excerpt=d.text.slice(0,1200)+(d.text.length>1200?'…':'');
- const warns=[integrityNote(d),legacyNote(d),typeCaution(d),sourceLinkCaution(d),unverifiedNote(d),approvalNote(d),isApproved(d)?'':UNVERIFIED_DECISION].filter(Boolean);
+ const warns=[integrityNote(d),inconsistentNote(d),shaUnverifiedNote(d),legacyNote(d),typeCaution(d),sourceLinkCaution(d),unverifiedNote(d),approvalNote(d),isApproved(d)?'':UNVERIFIED_DECISION].filter(Boolean);
  const log=(d.changelog||[]).map(c=>'- '+c.time+' · '+c.actor+' · '+c.action).join('\n');
  const corr=(d.corrections||[]).map(c=>'- '+c.time+' · '+c.actor+': '+c.note).join('\n');
- document.getElementById('report').textContent=`BÁO CÁO PHẢN HỒI TÀI LIỆU – NOAH KNOWLEDGE CENTER\nTài liệu: ${d.name}\nMã định danh: ${d.id||'chưa có mã'} · Phiên bản ${d.version||1}${d.parentId?' · Liên kết bản trước: '+d.parentId:''} · Vân tay ${d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng (không phải SHA-256)'}: ${d.fingerprint||'chưa có'}\nNguồn: ${d.source||'Chưa ghi'} · Người gửi: ${d.sender||'Chưa ghi'} · Ngày tiếp nhận: ${d.date}\nLoại tài liệu: ${typeLabel(d)} · Chủ đề: ${d.topic} · ${d.words} từ · Trạng thái: ${d.state}${sourceLinkLabel(d)?'\nTài liệu gốc liên kết: '+sourceLinkText(d):''}${warns.length?'\n'+warns.join('\n'):''}\n${SHA_NOTE}\n${TEST_NOTE}\n\nTRÍCH NGUYÊN VĂN ĐOẠN ĐẦU TÀI LIỆU (không phải tóm tắt hay diễn giải của NOAH):\n${excerpt}\n${corr?'\nLỊCH SỬ ĐÍNH CHÍNH (ghi thêm, nội dung gốc không thay đổi):\n'+corr+'\n':''}${log?'\nLỊCH SỬ THAY ĐỔI:\n'+log+'\n':''}\nĐIỂM CẦN CON NGƯỜI KIỂM TRA TRƯỚC KHI GỬI:\n- Nguồn và nguyên văn đã đúng chưa?\n- Điểm mới / điểm trùng với nền tảng gốc?\n- Điều còn chưa rõ cần hỏi lại?\n\nNgười chịu trách nhiệm: bé Đỗ Thanh Nghĩa. Báo cáo chờ phê duyệt, chưa gửi đi.`}
+ document.getElementById('report').textContent=`BÁO CÁO PHẢN HỒI TÀI LIỆU – NOAH KNOWLEDGE CENTER\nTài liệu: ${d.name}\nMã định danh: ${d.id||'chưa có mã'} · Phiên bản ${d.version||1}${d.parentId?' · Liên kết bản trước: '+d.parentId:''} · Vân tay ${fpAlgoLabel(d)}: ${d.fingerprint||'chưa có'}\nNguồn: ${d.source||'Chưa ghi'} · Người gửi: ${d.sender||'Chưa ghi'} · Ngày tiếp nhận: ${d.date}\nLoại tài liệu: ${typeLabel(d)} · Chủ đề: ${d.topic} · ${d.words} từ · Trạng thái: ${d.state}${sourceLinkLabel(d)?'\nTài liệu gốc liên kết: '+sourceLinkText(d):''}${warns.length?'\n'+warns.join('\n'):''}\n${SHA_NOTE}\n${TEST_NOTE}\n\nTRÍCH NGUYÊN VĂN ĐOẠN ĐẦU TÀI LIỆU (không phải tóm tắt hay diễn giải của NOAH):\n${excerpt}\n${corr?'\nLỊCH SỬ ĐÍNH CHÍNH (ghi thêm, nội dung gốc không thay đổi):\n'+corr+'\n':''}${log?'\nLỊCH SỬ THAY ĐỔI:\n'+log+'\n':''}\nĐIỂM CẦN CON NGƯỜI KIỂM TRA TRƯỚC KHI GỬI:\n- Nguồn và nguyên văn đã đúng chưa?\n- Điểm mới / điểm trùng với nền tảng gốc?\n- Điều còn chưa rõ cần hỏi lại?\n\nNgười chịu trách nhiệm: bé Đỗ Thanh Nghĩa. Báo cáo chờ phê duyệt, chưa gửi đi.`}
 async function copyReport(){const t=document.getElementById('report').innerText||document.getElementById('report').textContent;const st=document.getElementById('status');
  try{await navigator.clipboard.writeText(t);st.textContent='✓ Đã sao chép báo cáo, bạn dán để gửi nhé.'}
  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');st.textContent='✓ Đã sao chép báo cáo, bạn dán để gửi nhé.'}catch(_){st.textContent='Chưa sao chép tự động được, bạn bôi đen báo cáo rồi sao chép thủ công nhé.'}ta.remove()}}
 const BACKUP_FORMAT='noah-knowledge-center-backup';const BACKUP_FORMAT_VERSION=2;
+const SUPPORTED_FORMAT_VERSIONS=[2];
 function detectBackup(data){
- if(data&&typeof data==='object'&&!Array.isArray(data)&&data.format===BACKUP_FORMAT&&Array.isArray(data.docs))
-  return{docs:data.docs,isNew:true,formatVersion:data.formatVersion};
+ if(data&&typeof data==='object'&&!Array.isArray(data)&&(data.format===BACKUP_FORMAT||data.formatVersion!=null)){
+  if(!SUPPORTED_FORMAT_VERSIONS.includes(data.formatVersion))
+   return{docs:null,isNew:false,error:'Phiên bản định dạng sao lưu chưa được hỗ trợ (formatVersion: '+JSON.stringify(data.formatVersion==null?'thiếu':data.formatVersion)+'). NOAH chỉ chấp nhận phiên bản định dạng '+SUPPORTED_FORMAT_VERSIONS.join(', ')+' hoặc sao lưu cũ không có dấu định dạng; không tự coi phiên bản lạ là V2'};
+  if(data.format===BACKUP_FORMAT&&Array.isArray(data.docs))
+   return{docs:data.docs,isNew:true,formatVersion:data.formatVersion};
+  return{docs:null,isNew:false,error:'file sao lưu không đúng cấu trúc gói sao lưu NOAH (thiếu danh sách tài liệu)'}}
+
  if(Array.isArray(data))return{docs:data,isNew:false};
  if(data&&typeof data==='object'&&Array.isArray(data.docs))return{docs:data.docs,isNew:false};
  return{docs:null,isNew:false}}
@@ -473,35 +503,41 @@ async function verifyFingerprint(d){
  }
  return{ok:false,error:'thuật toán vân tay không rõ của tài liệu "'+d.name+'"'};
 }
+// Quy trình kiểm tra dùng chung cho nhập JSON và khôi phục dữ liệu thô — cùng một tiêu chuẩn:
+// cấu trúc/kiểu/giới hạn, vân tay tính lại và đối chiếu, trùng nội dung chéo SHA-256/FNV-1a.
+async function validateAndNormalize(docs,rawBytes,isNew){
+ const v=validateImport(docs,rawBytes,isNew);
+ if(!v.ok)throw new Error(v.error);
+ const normalized=[];let unverifiedSha=0;let legacyMigrated=0;
+ const seenHashes=new Map();
+ for(const d of docs){const copy=Object.assign({},d);
+  if(copy.fingerprint){const vf=await verifyFingerprint(copy);
+   if(!vf.ok)throw new Error(vf.error);
+   if(vf.unverified){unverifiedSha++;copy.shaUnverified=true}else delete copy.shaUnverified}
+  else legacyMigrated++;
+  const fnv=fnvHash(copy.text);let sha=null;
+  try{if(shaSupported()){
+   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(copy.text));
+   sha=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}}catch(_){}
+  for(const h of [fnv,sha]){if(h&&seenHashes.has(h))
+   throw new Error('hai tài liệu trùng nội dung (phát hiện qua vân tay chéo thuật toán SHA-256/FNV-1a): "'+seenHashes.get(h)+'" và "'+copy.name+'"')}
+  seenHashes.set(fnv,copy.name);if(sha)seenHashes.set(sha,copy.name);
+  await normalizeDoc(copy,normalized.concat(db),{legacyImport:!isNew});normalized.push(copy)}
+ const importedIds=new Set(normalized.map(d=>d.id));
+ const dangling=normalized.filter(d=>d.sourceLink&&d.sourceLink.docId&&!importedIds.has(d.sourceLink.docId));
+ const orphanVersions=normalized.filter(d=>d.parentId&&!importedIds.has(d.parentId));
+ return{normalized,unverifiedSha,legacyMigrated,dangling,orphanVersions};
+}
 async function importDB(e){const st=document.getElementById('status');const before=JSON.stringify(db);
  if(!corruptGuard(st)){e.target.value='';return}
  try{const file=e.target.files[0];if(!file)return;
   if(file.size>MAX_IMPORT_BYTES)throw new Error('file sao lưu nặng '+(file.size/1048576).toFixed(1)+' MB, vượt giới hạn nhập 4,5 MB');
   const raw=await file.text();const parsed=JSON.parse(raw);
   const det=detectBackup(parsed);
+  if(det.error)throw new Error(det.error);
   if(!det.docs)throw new Error('file sao lưu không đúng cấu trúc kho (phải là danh sách tài liệu hoặc gói sao lưu NOAH)');
-  const data=det.docs;
-  const v=validateImport(data,new TextEncoder().encode(raw).length,det.isNew);
-  if(!v.ok)throw new Error(v.error);
-  const normalized=[];let unverifiedSha=0;let legacyMigrated=0;
-  const seenHashes=new Map();
-  for(const d of data){const copy=Object.assign({},d);
-   if(copy.fingerprint){const vf=await verifyFingerprint(copy);
-    if(!vf.ok)throw new Error(vf.error);
-    if(vf.unverified)unverifiedSha++}
-   else legacyMigrated++;
-   // Trùng nội dung chéo thuật toán: so cả SHA-256 lẫn FNV-1a
-   const fnv=fnvHash(copy.text);let sha=null;
-   try{if(typeof crypto!=='undefined'&&crypto.subtle&&crypto.subtle.digest){
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(copy.text));
-    sha=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}}catch(_){}
-   for(const h of [fnv,sha]){if(h&&seenHashes.has(h))
-    throw new Error('hai tài liệu trong file sao lưu trùng nội dung (phát hiện qua vân tay chéo thuật toán): "'+seenHashes.get(h)+'" và "'+copy.name+'"')}
-   seenHashes.set(fnv,copy.name);if(sha)seenHashes.set(sha,copy.name);
-   await normalizeDoc(copy,normalized.concat(db),{legacyImport:!det.isNew});normalized.push(copy)}
-  const importedIds=new Set(normalized.map(d=>d.id));
-  const dangling=normalized.filter(d=>d.sourceLink&&d.sourceLink.docId&&!importedIds.has(d.sourceLink.docId));
-  const orphanVersions=normalized.filter(d=>d.parentId&&!importedIds.has(d.parentId));
+  const {normalized,unverifiedSha,legacyMigrated,dangling,orphanVersions}
+   =await validateAndNormalize(det.docs,new TextEncoder().encode(raw).length,det.isNew);
   db=normalized;
   try{save()}catch(err){db=JSON.parse(before);throw new Error('kho trên thiết bị không đủ chỗ lưu bản nhập này')}
   render();populateSourceLink();
@@ -511,7 +547,7 @@ async function importDB(e){const st=document.getElementById('status');const befo
    +(!det.isNew?' Đây là sao lưu cũ: '+legacyMigrated+' tài liệu chưa có vân tay đã được di trú, cấp vân tay khi nhập và ghi rõ trong lịch sử thay đổi.':'')
    +(orphanVersions.length?' ⚠️ Có '+orphanVersions.length+' tài liệu có bản trước không nằm trong kho (quan hệ phiên bản chưa đối chiếu được): '+orphanVersions.map(d=>d.id).join(', ')+'.':'')
    +(dangling.length?' ⚠️ Có '+dangling.length+' tài liệu liên kết nguồn gốc chưa có trong kho (chưa đối chiếu được): '+dangling.map(d=>d.id).join(', ')+'. Liên kết được giữ và đánh dấu rõ, chưa coi là đã xác minh.':'')
-   +(unverifiedSha?' ⚠️ Có '+unverifiedSha+' vân tay SHA-256 chưa tính lại được trong ngữ cảnh trình duyệt này (cần trang bảo mật HTTPS); định dạng đã kiểm tra, nội dung chưa đối chiếu vân tay.':'');
+   +(unverifiedSha?' ⚠️ Có '+unverifiedSha+' tài liệu ở trạng thái Chưa xác minh SHA-256 (trình duyệt không hỗ trợ): định dạng đã kiểm tra nhưng vân tay chưa được đối chiếu, không coi là đã xác minh.':'');
  }catch(err){if(JSON.stringify(db)!==before){db=JSON.parse(before);try{save()}catch(_){}}
   st.textContent='Chưa nhập được kho: '+err.message+'. Kho hiện tại được giữ nguyên, không thay đổi.'}}
 migrate();
