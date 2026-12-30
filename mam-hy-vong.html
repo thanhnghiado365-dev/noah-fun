@@ -113,6 +113,7 @@
     transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
   }
   button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,148,136,.16)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   button.primary{background:linear-gradient(92deg,var(--teal),#14b8a6);color:#fff;border-color:transparent}
   button.primary:hover{background:linear-gradient(92deg,var(--teal-dark),var(--teal))}
   .copied-note{height:22px;margin-top:10px;font-size:14px;font-weight:700;color:var(--teal);opacity:0;transition:opacity .25s ease}
@@ -289,6 +290,7 @@
 
 <script>
 "use strict";
+if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
 var SPROUTS = [
   {t:"Mầm Nhỏ Vẫn Lớn", m:"Hạt mầm nằm trong đất tối vẫn lặng lẽ lớn lên từng ngày. Bạn cũng vậy, những điều tốt nhỏ bé bạn làm hôm nay đang âm thầm thành hình.", p:"Tưới một chậu cây và ngắm nó yên lặng một phút."},
   {t:"Cảm Ơn Buổi Sáng Nay", m:"Sáng nay bạn còn được thức dậy, còn được thở, còn có người để thương. Chỉ vậy thôi đã là một món quà lớn rồi.", p:"Nói lời cảm ơn với một người thân trong nhà."},
@@ -340,13 +342,39 @@ var copiedNote = document.getElementById("copiedNote");
 var grid = document.getElementById("archiveGrid");
 var miniButtons = [];
 
-function render(index, scroll) {
+function sproutLabel(i) {
+  return (i === todayIndex ? "Mầm của hôm nay · " : "") + "Mầm số " + (i + 1) + " / 31";
+}
+
+function parseHash() {
+  var m = /^#mam-(\d{1,2})$/.exec(window.location.hash || "");
+  if (!m) { return -1; }
+  var n = parseInt(m[1], 10);
+  return (n >= 1 && n <= SPROUTS.length) ? n - 1 : -1;
+}
+
+function syncDetail() {
+  var s = SPROUTS[current];
+  document.getElementById("detailNum").textContent = sproutLabel(current);
+  document.getElementById("detailTitle").textContent = s.t;
+  document.getElementById("detailMsg").textContent = s.m;
+  document.getElementById("detailPractice").textContent = s.p;
+}
+
+function render(index, scroll, updateHash) {
   current = ((index % SPROUTS.length) + SPROUTS.length) % SPROUTS.length;
   var s = SPROUTS[current];
-  numEl.textContent = (current === todayIndex ? "Mầm của hôm nay · " : "") + "Mầm số " + (current + 1) + " / 31";
+  numEl.textContent = sproutLabel(current);
   titleEl.textContent = s.t;
   msgEl.textContent = s.m;
   practiceEl.textContent = s.p;
+  syncDetail();
+  if (updateHash !== false) {
+    var hash = "#mam-" + (current + 1);
+    if (window.location.hash !== hash) {
+      history.pushState(null, "", hash);
+    }
+  }
   card.classList.remove("fade");
   void card.offsetWidth;
   card.classList.add("fade");
@@ -382,11 +410,6 @@ SPROUTS.forEach(function (s, i) {
   b.addEventListener("click", function () {
     render(i, false);
     var detail = document.getElementById("archiveDetail");
-    document.getElementById("detailNum").textContent =
-      (i === todayIndex ? "Mầm của hôm nay · " : "") + "Mầm số " + (i + 1) + " / 31";
-    document.getElementById("detailTitle").textContent = s.t;
-    document.getElementById("detailMsg").textContent = s.m;
-    document.getElementById("detailPractice").textContent = s.p;
     detail.hidden = false;
     detail.classList.remove("pulse");
     void detail.offsetWidth;
@@ -404,7 +427,7 @@ document.getElementById("copyBtn").addEventListener("click", function () {
   var s = SPROUTS[current];
   var text = "🌱 MẦM HY VỌNG MỖI SÁNG — " + s.t + "\n\n" + s.m +
     "\n\nViệc tốt nhỏ hôm nay: " + s.p +
-    "\n\n— NOAH · noah.fun.rich/mam-hy-vong";
+    "\n\n— NOAH · https://noah.fun.rich/mam-hy-vong#mam-" + (current + 1);
   function done() {
     copiedNote.classList.add("show");
     setTimeout(function () { copiedNote.classList.remove("show"); }, 2600);
@@ -428,7 +451,14 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-render(todayIndex, false);
+window.addEventListener("hashchange", function () {
+  var idx = parseHash();
+  render(idx >= 0 ? idx : todayIndex, false, false);
+});
+
+var startIndex = parseHash();
+render(startIndex >= 0 ? startIndex : todayIndex, false, false);
+window.scrollTo(0, 0);
 </script>
 </body>
 </html>
