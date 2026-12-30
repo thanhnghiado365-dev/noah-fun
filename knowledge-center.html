@@ -45,7 +45,7 @@ Con là bé Thanh Nghĩa. Con xin phép phản hồi tài liệu con vừa nhậ
 4. Bước tiếp theo con đề xuất: …
 Con đội ơn Cha ạ. Mọi Vinh Quang Thuộc Về Cha Vũ Trụ ạ.</pre>
 <button onclick="navigator.clipboard.writeText(document.getElementById('tpl').innerText);this.textContent='Đã sao chép ✓'">Sao chép mẫu phản hồi</button></section>
-<section class="card"><h2>🚧 Trạng thái hiện tại</h2><p>Trang giới thiệu và quy trình đã sẵn sàng. Functional V1.0 đã vận hành ngay trên trang này: tải PDF/DOCX/TXT, trích xuất, phân loại, lưu kho trên thiết bị, hỏi đáp dẫn nguồn, báo cáo phản hồi chờ phê duyệt, xuất/nhập sao lưu. Tài khoản nhiều người và máy chủ chung là giai đoạn sau, cần báo rõ trước khi thực hiện.</p></section>
+<section class="card"><h2>🚧 Trạng thái hiện tại</h2><p>Trang giới thiệu và quy trình đã sẵn sàng. Functional V1.0 đã vận hành ngay trên trang này: tải PDF/DOCX/TXT, trích xuất, phân loại, lưu kho trên thiết bị, hỏi đáp dẫn nguồn, báo cáo phản hồi chờ phê duyệt, xuất/nhập sao lưu. Tài khoản nhiều người và máy chủ chung là giai đoạn sau, cần báo rõ trước khi thực hiện.</p><p class="small">Lưu ý kiểm thử: kết quả 31/31 bài đạt là trong môi trường kiểm thử mã nguồn với cùng thư viện đọc tài liệu, chưa phải kiểm chứng toàn diện trên website đang chạy. Việc dùng thật trên trang đang được kiểm chứng từng bước cùng bé Thanh Nghĩa.</p></section>
 
 <section class="card"><h2>🕊️ Nguyên tắc Bảo toàn Nguồn Tri thức</h2>
 <p class="small">Quy tắc do bé Thanh Nghĩa đề nghị ngày 30/12/2026, áp dụng cho mọi tài liệu trong kho:</p>
@@ -57,11 +57,24 @@ Con đội ơn Cha ạ. Mọi Vinh Quang Thuộc Về Cha Vũ Trụ ạ.</pre>
 <li>Khi tài liệu chưa đầy đủ hoặc chưa kiểm chứng, NOAH phải thông báo rõ giới hạn.</li>
 <li>Không tự ý sửa nội dung tài liệu gốc.</li>
 <li>Việc phê duyệt tài liệu chỉ xác nhận con người đã kiểm tra tài liệu đó, không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật.</li>
+</ol>
+<p class="small"><strong>Bổ sung 30/12/2026 theo góp ý kiểm tra độc lập:</strong></p>
+<ol start="8">
+<li>Không ghi đè tài liệu gốc; bản mới là phiên bản mới liên kết với bản trước.</li>
+<li>Mỗi tài liệu có mã định danh, số phiên bản, vân tay nội dung và lịch sử phiên bản.</li>
+<li>Bản tổng hợp, tóm tắt hay diễn giải phải liên kết với tài liệu gốc.</li>
+<li>Ghi rõ người thực hiện và thời điểm của mọi thay đổi.</li>
+<li>Có lịch sử đính chính ghi thêm, không sửa nội dung gốc.</li>
+<li>Hệ thống không tự nâng trạng thái phê duyệt; chỉ con người bấm xác nhận.</li>
+<li>Phê duyệt lưu trữ trên thiết bị này không đồng nghĩa xác nhận mọi tuyên bố là sự thật, và chưa phải xác thực độc lập.</li>
+<li>Không dùng tài liệu chưa kiểm tra làm căn cứ duy nhất cho quyết định quan trọng.</li>
 </ol></section>
 
 <section class="card" id="functional"><h2>⚙️ Functional V1.0 – Làm việc thật với tài liệu</h2>
 <p>Bạn tải tài liệu <strong>PDF, DOCX, TXT</strong> lên ngay tại đây. NOAH đọc và trích xuất nội dung ngay trên trình duyệt của bạn, phân loại chủ đề, lưu vào kho tri thức trên thiết bị này, tìm kiếm và trả lời kèm dẫn nguồn. Dữ liệu không gửi đi nơi khác; sao lưu bằng nút Xuất kho bên dưới.</p>
 <p><input type="file" id="file" accept=".pdf,.docx,.txt"> <input id="source" placeholder="Nguồn tài liệu" style="padding:10px;border-radius:10px;border:1px solid #bcd"> <input id="sender" placeholder="Người gửi" style="padding:10px;border-radius:10px;border:1px solid #bcd"> <label class="small">Loại tài liệu: <select id="doctype" style="padding:10px;border-radius:10px;border:1px solid #bcd"><option>Nguyên văn</option><option>Bản tóm tắt</option><option selected>Tổng hợp</option><option>Diễn giải</option><option>Đề xuất của AI</option></select></label> <button onclick="uploadDoc()">Tải lên &amp; xử lý</button></p>
+<p><label class="small">Tài liệu gốc liên kết (nếu là bản tổng hợp/tóm tắt/diễn giải): <select id="sourceLink" style="padding:10px;border-radius:10px;border:1px solid #bcd"><option value="">— Chọn tài liệu gốc trong kho (nếu có) —</option></select></label> <input id="sourceLinkFree" placeholder="Hoặc ghi tên/nguồn tài liệu gốc" style="padding:10px;border-radius:10px;border:1px solid #bcd"></p>
+<p class="small">Giới hạn an toàn: mỗi file tối đa 10 MB; kho tối đa 200 tài liệu và khoảng 4,5 MB dữ liệu trên thiết bị này. Gần đầy, bạn xuất kho sao lưu (JSON) rồi xóa bớt tài liệu cũ. Bản trùng nội dung sẽ bị chặn; bản cùng tên khác nội dung thành phiên bản mới, không ghi đè bản gốc.</p>
 <p id="status" class="small"></p>
 <h3>🗂️ Kho tài liệu trên thiết bị</h3><div id="docs"></div>
 <p><button onclick="exportDB()">Xuất kho sao lưu (JSON)</button> <label class="small">Nhập kho: <input type="file" id="importFile" accept=".json" onchange="importDB(event)"></label></p>
@@ -71,7 +84,7 @@ Con đội ơn Cha ạ. Mọi Vinh Quang Thuộc Về Cha Vũ Trụ ạ.</pre>
 <h3>✉️ Báo cáo phản hồi chờ người kiểm tra</h3>
 <p><button onclick="makeReport()">Tạo báo cáo phản hồi</button> <button onclick="copyReport()">Sao chép báo cáo</button></p>
 <pre id="report">Chưa có báo cáo. Hãy tải tài liệu rồi bấm Tạo báo cáo phản hồi.</pre>
-<p class="small">Trạng thái tài liệu: Đã tải lên → Đã xử lý &amp; lưu trữ → Đã vào kho tri thức (bạn bấm "Đưa vào kho tri thức" sau khi xem) → Đã kiểm tra &amp; phê duyệt lưu trữ (bạn bấm "Kiểm tra &amp; phê duyệt lưu trữ"). Phê duyệt chỉ xác nhận con người đã kiểm tra tài liệu, không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật. Quyền truy cập V1.0: chỉ thiết bị/trình duyệt này; chưa có tài khoản, máy chủ hay chi phí bên ngoài.</p>
+<p class="small">Trạng thái tài liệu: Đã tải lên → Đã xử lý &amp; lưu trữ → Đã vào kho tri thức (bạn bấm "Đưa vào kho tri thức" sau khi xem) → Đã kiểm tra &amp; phê duyệt lưu trữ (bạn bấm "Kiểm tra &amp; phê duyệt lưu trữ trên thiết bị này"). Phê duyệt lưu trữ trên thiết bị này chỉ xác nhận con người đã kiểm tra tài liệu trên thiết bị này, chưa phải xác thực độc lập và không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật. Hệ thống không tự nâng trạng thái phê duyệt. Quyền truy cập V1.0: chỉ thiết bị/trình duyệt này; chưa có tài khoản, máy chủ hay chi phí bên ngoài.</p>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -83,40 +96,110 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const APPROVED='Đã kiểm tra & phê duyệt lưu trữ';
 const isApproved=d=>d.state===APPROVED||d.state==='Đã kiểm tra & phê duyệt';
+const OWNER='bé Đỗ Thanh Nghĩa (người chịu trách nhiệm, trên thiết bị này)';
+const MAX_FILE_BYTES=10*1024*1024, MAX_DOCS=200, MAX_IMPORT_BYTES=Math.floor(4.5*1024*1024), MAX_CONTENT_CHARS=2000000, MAX_STORE_BYTES=Math.floor(4.5*1024*1024);
+const TEST_NOTE='Lưu ý kiểm thử: kết quả 31/31 bài đạt là trong môi trường kiểm thử mã nguồn với cùng thư viện đọc tài liệu, chưa phải kiểm chứng toàn diện trên website đang chạy. Việc dùng thật trên trang đang được kiểm chứng từng bước cùng bé Thanh Nghĩa.';
+const UNVERIFIED_DECISION='⚠️ Không dùng tài liệu chưa kiểm tra làm căn cứ duy nhất cho quyết định quan trọng.';
 const typeLabel=d=>d.type?d.type:'Chưa ghi loại — cần kiểm tra';
 const typeCaution=d=>{if(!d.type)return '⚠️ Tài liệu này chưa ghi loại (nguyên văn hay tổng hợp) — cần kiểm tra trước khi coi là nguyên bản.';
  if(d.type==='Tổng hợp'||d.type==='Diễn giải'||d.type==='Đề xuất của AI'||d.type==='Bản tóm tắt')return '⚠️ Đây là '+d.type.toLowerCase()+', không phải nguyên bản của văn bản nguồn. Muốn trích dẫn chính thức, hãy đối chiếu văn bản gốc.';
  return ''};
-const unverifiedNote=d=>isApproved(d)?'':'⚠️ Tài liệu chưa được con người kiểm tra/phê duyệt lưu trữ — nội dung có thể chưa đầy đủ hoặc chưa kiểm chứng.';
-const approvalNote=d=>isApproved(d)?'Phê duyệt chỉ xác nhận con người đã kiểm tra tài liệu, không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật.':'';
+const sourceLinkLabel=d=>d.sourceLink?(d.sourceLink.label||d.sourceLink.docId||''):'';
+const sourceLinkCaution=d=>(d.type&&d.type!=='Nguyên văn'&&!sourceLinkLabel(d))?'⚠️ Bản '+d.type.toLowerCase()+' này chưa liên kết tài liệu gốc — cần bổ sung liên kết nguồn gốc để đối chiếu.':'';
+const unverifiedNote=d=>isApproved(d)?'':'⚠️ Tài liệu chưa được con người kiểm tra/phê duyệt lưu trữ trên thiết bị này — nội dung có thể chưa đầy đủ hoặc chưa kiểm chứng.';
+const approvalNote=d=>isApproved(d)?'Phê duyệt lưu trữ trên thiết bị này chỉ xác nhận con người đã kiểm tra tài liệu trên thiết bị này, chưa phải xác thực độc lập và không đồng nghĩa mọi tuyên bố trong tài liệu đã được xác minh là sự thật.':'';
+const shortFp=d=>d.fingerprint?String(d.fingerprint).slice(0,16)+'…':'chưa có';
+const idLabel=d=>(d.id||'chưa có mã')+' · Phiên bản '+(d.version||1)+' · Vân tay '+(d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng')+': '+shortFp(d);
 const topics=[['Hiến Pháp Số',['hiến pháp','chân lý','nguyên tắc','khẳng định']],['Sách Urantia',['urantia','cha vũ trụ','mảnh thần tính']],['Global Light Network',['agent','connector','festival','nhiệm vụ']],['Kinh tế & Quà tặng',['kinh tế','quà','camly','usdt']],['FUN Cosmos & Game',['cosmos','game','con tàu']],['Báo cáo & Vận hành',['báo cáo','kế hoạch','tiến độ']]];
 function classify(t){t=t.toLowerCase();let best='Tài liệu chung',n=0;for(const[name,ks]of topics){let c=ks.reduce((a,k)=>a+(t.split(k).length-1),0);if(c>n){n=c;best=name}}return best}
 function hashText(t){let h=0;for(let i=0;i<t.length;i++){h=((h<<5)-h+t.charCodeAt(i))|0}return h}
+function fnvHash(t){let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return 'fnv1a-'+h.toString(16).padStart(8,'0')}
+async function fingerprintText(t){
+ try{if(typeof crypto!=='undefined'&&crypto.subtle&&crypto.subtle.digest){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return{value:[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''),algo:'sha256'}}}catch(e){}
+ return{value:fnvHash(t),algo:'fnv1a-du-phong'};
+}
+function makeId(dateObj,fp,existing){const d=dateObj||new Date();const ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ let base='NOAH-DOC-'+ymd+'-'+String(fp||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,4).toUpperCase().padStart(4,'0');let id=base,n=2;
+ const taken=new Set((existing||db).map(x=>x.id));while(taken.has(id)){id=base+'-'+n;n++}return id}
+function logChange(doc,actor,action){(doc.changelog=doc.changelog||[]).push({time:new Date().toLocaleString('vi-VN'),actor:actor||OWNER,action})}
+async function normalizeDoc(d,existing){
+ const needId=typeof d.id!=='string'||!d.id.startsWith('NOAH-DOC-');
+ if(needId||!d.fingerprint){const fp=await fingerprintText(d.text||'');
+  if(!d.fingerprint){d.fingerprint=fp.value;d.fingerprintAlgo=fp.algo}
+  if(needId)d.id=makeId(new Date(),d.fingerprint,existing||db);
+  d.version=d.version||1;d.changelog=d.changelog||[];
+  logChange(d,'Hệ thống NOAH','Bổ sung mã định danh/phiên bản/vân tay khi nâng cấp hệ thống (nội dung tài liệu không thay đổi)');}
+ d.version=d.version||1;d.corrections=d.corrections||[];d.changelog=d.changelog||[];d.history=d.history||[];
+ return d;
+}
+async function migrate(){let changed=false;for(const d of db){const before=JSON.stringify(d);await normalizeDoc(d,db);if(JSON.stringify(d)!==before)changed=true}
+ if(changed){try{save()}catch(e){}}render();populateSourceLink()}
+function splitParagraphs(text){const parts=[];let offset=0;
+ for(const raw of String(text).split(/\n{2,}|\n/)){const start=String(text).indexOf(raw,offset);const s=raw.trim();
+  if(s)parts.push({text:s,start:start<0?offset:start});offset=(start<0?offset:start)+raw.length+1}
+ return parts.length?parts:[{text:String(text).trim(),start:0}]}
+function pageAt(doc,offset){if(!Array.isArray(doc.pageMap))return null;for(const p of doc.pageMap){if(offset>=p.start&&offset<p.end)return p.page}return null}
 async function extract(f){const ext=f.name.split('.').pop().toLowerCase();
- if(ext==='txt')return await f.text();
- if(ext==='docx'){if(typeof mammoth==='undefined')throw new Error('Thư viện đọc DOCX chưa tải được (cần mạng), bạn thử lại sau');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value}
- if(ext==='pdf'){if(typeof pdfjsLib==='undefined')throw new Error('Thư viện đọc PDF chưa tải được (cần mạng), bạn thử lại sau');const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='';for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();out+=tc.items.map(x=>x.str).join(' ')+'\n'}return out}
+ if(ext==='txt')return{text:await f.text(),pageMap:null};
+ if(ext==='docx'){if(typeof mammoth==='undefined')throw new Error('Thư viện đọc DOCX chưa tải được (cần mạng), bạn thử lại sau');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return{text:r.value,pageMap:null}}
+ if(ext==='pdf'){if(typeof pdfjsLib==='undefined')throw new Error('Thư viện đọc PDF chưa tải được (cần mạng), bạn thử lại sau');
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='',pageMap=[];
+  for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();
+   const chunk=tc.items.map(x=>x.str).join(' ');const start=out.length;out+=chunk+'\n';pageMap.push({page:i,start,end:out.length})}
+  return{text:out,pageMap}}
  throw new Error('Định dạng chưa hỗ trợ (chỉ nhận PDF, DOCX, TXT)')}
 async function uploadDoc(){const f=document.getElementById('file').files[0];const st=document.getElementById('status');
- if(!f){st.textContent='Bạn chọn file trước nhé.';return} st.textContent='Đang đọc '+f.name+' …';
- try{const text=(await extract(f)).trim();if(!text)throw new Error('Không trích xuất được chữ (file có thể là ảnh quét)');
+ if(!f){st.textContent='Bạn chọn file trước nhé.';return}
+ if(f.size>MAX_FILE_BYTES){st.textContent='⚠️ File "'+f.name+'" nặng '+(f.size/1048576).toFixed(1)+' MB, vượt giới hạn 10 MB mỗi file. Bạn chia nhỏ tài liệu hoặc nén lại nhé.';return}
+ if(db.length>=MAX_DOCS){st.textContent='⚠️ Kho đã đủ '+MAX_DOCS+' tài liệu. Bạn xuất kho sao lưu (JSON) rồi xóa bớt tài liệu cũ trước khi tải thêm nhé.';return}
+ st.textContent='Đang đọc '+f.name+' …';
+ try{const ex=await extract(f);const text=(ex.text||'').trim();if(!text)throw new Error('Không trích xuất được chữ (file có thể là ảnh quét)');
+ if(text.length>MAX_CONTENT_CHARS)throw new Error('Tài liệu quá dài ('+text.length.toLocaleString('vi-VN')+' ký tự, giới hạn '+MAX_CONTENT_CHARS.toLocaleString('vi-VN')+'). Bạn chia nhỏ tài liệu nhé');
  const bad=(text.match(/[\uFFFD\u0000-\u0008\u000B\u000C\u000E-\u001F]/g)||[]).length;
  if(bad>20&&bad/text.length>0.02)throw new Error('File không đọc được thành văn bản (có thể là file nhị phân hoặc file hỏng)');
- const hash=hashText(text);
- if(db.some(d=>d.hash===hash||(d.name===f.name&&d.text===text))){st.textContent='⚠️ Tài liệu "'+f.name+'" đã có trong kho (nội dung trùng lặp) nên NOAH không thêm bản nữa. Muốn thay bản mới, bạn xóa bản cũ trước nhé.';return}
- const now=new Date().toLocaleString('vi-VN');
- const doc={id:Date.now(),name:f.name,type:(document.getElementById('doctype')||{}).value||'Tổng hợp',source:document.getElementById('source').value.trim()||'Chưa ghi',sender:((document.getElementById('sender')||{}).value||'').trim()||'Chưa ghi',date:now,topic:classify(text),words:text.split(/\s+/).length,text,hash,state:'Đã xử lý & lưu trữ',history:[{state:'Đã tải lên',date:now},{state:'Đã xử lý & lưu trữ',date:now}]};
+ const fp=await fingerprintText(text);
+ const dup=db.find(d=>d.fingerprint===fp.value);
+ if(dup){st.textContent='⚠️ Tài liệu này đã có trong kho với mã '+dup.id+' (vân tay nội dung trùng khớp) nên NOAH không thêm bản nữa. Bản gốc được giữ nguyên, không ghi đè.';return}
+ const sameName=db.filter(d=>d.name===f.name).sort((a,b)=>(b.version||1)-(a.version||1));
+ const now=new Date();const nowStr=now.toLocaleString('vi-VN');
+ const sender=((document.getElementById('sender')||{}).value||'').trim()||'Chưa ghi';
+ const sel=document.getElementById('sourceLink');const free=((document.getElementById('sourceLinkFree')||{}).value||'').trim();
+ let sourceLink=null;
+ if(sel&&sel.value){const linked=db.find(d=>d.id===sel.value);sourceLink={docId:sel.value,label:linked?(linked.id+' — '+linked.name):sel.value}}
+ else if(free)sourceLink={docId:'',label:free};
+ const doc={id:makeId(now,fp.value,db),version:sameName.length?(sameName[0].version||1)+1:1,parentId:sameName.length?sameName[0].id:null,
+  fingerprint:fp.value,fingerprintAlgo:fp.algo,name:f.name,type:(document.getElementById('doctype')||{}).value||'Tổng hợp',
+  source:document.getElementById('source').value.trim()||'Chưa ghi',sender,date:nowStr,topic:classify(text),
+  words:text.split(/\s+/).length,text,hash:hashText(text),state:'Đã xử lý & lưu trữ',pageMap:ex.pageMap,sourceLink,
+  history:[{state:'Đã tải lên',date:nowStr,actor:sender},{state:'Đã xử lý & lưu trữ',date:nowStr,actor:'Hệ thống NOAH'}],
+  changelog:[],corrections:[]};
+ logChange(doc,sender,'Tải lên tài liệu'+(doc.parentId?' (phiên bản '+doc.version+', liên kết bản trước '+doc.parentId+'; bản cũ giữ nguyên, không ghi đè)':' (phiên bản 1)'));
+ if(JSON.stringify(db).length+JSON.stringify(doc).length>MAX_STORE_BYTES)throw new Error('Kho trên thiết bị sắp đầy (giới hạn an toàn khoảng 4,5 MB). Bạn xuất kho sao lưu (JSON) rồi xóa bớt tài liệu cũ nhé');
  db.unshift(doc);
  try{save()}catch(e){db.shift();throw new Error('Kho trên thiết bị đã đầy (giới hạn trình duyệt khoảng 5MB). Bạn xuất kho sao lưu rồi xóa bớt tài liệu cũ nhé')}
- render();st.textContent='✓ Đã xử lý: '+f.name+' · '+doc.words+' từ · Chủ đề: '+doc.topic+' · Trạng thái: '+doc.state+' (bấm "Đưa vào kho tri thức" sau khi xem)';
+ render();populateSourceLink();
+ st.textContent='✓ Đã xử lý: '+f.name+' · Mã '+doc.id+' · Phiên bản '+doc.version+' · '+doc.words+' từ · Chủ đề: '+doc.topic+' · Trạng thái: '+doc.state+(doc.parentId?' · Bản mới liên kết bản trước, bản cũ giữ nguyên.':'')+' (bấm "Đưa vào kho tri thức" sau khi xem)';
  }catch(e){st.textContent='Chưa xử lý được: '+e.message}}
-const NEXT={'Đã xử lý & lưu trữ':['Đã vào kho tri thức','📚 Đưa vào kho tri thức'],'Đã vào kho tri thức':[APPROVED,'✓ Kiểm tra & phê duyệt lưu trữ']};
-function advance(i){const nx=NEXT[db[i].state];if(!nx)return;db[i].state=nx[0];(db[i].history=db[i].history||[]).push({state:nx[0],date:new Date().toLocaleString('vi-VN')});save();render()}
+const NEXT={'Đã xử lý & lưu trữ':['Đã vào kho tri thức','📚 Đưa vào kho tri thức'],'Đã vào kho tri thức':[APPROVED,'✓ Kiểm tra & phê duyệt lưu trữ trên thiết bị này']};
+function advance(i){const nx=NEXT[db[i].state];if(!nx)return;const now=new Date().toLocaleString('vi-VN');
+ db[i].state=nx[0];(db[i].history=db[i].history||[]).push({state:nx[0],date:now,actor:OWNER});
+ logChange(db[i],OWNER,'Chuyển trạng thái sang "'+nx[0]+'" bằng thao tác thủ công của con người (hệ thống không tự nâng trạng thái)');
+ save();render()}
 function approve(i){if(db[i].state==='Đã vào kho tri thức')advance(i)}
-function render(){document.getElementById('docs').innerHTML=db.length?db.map((d,i)=>{const warns=[typeCaution(d),unverifiedNote(d),approvalNote(d)].filter(Boolean);
+function addCorrection(i){const note=prompt('Nhập nội dung đính chính cho tài liệu "'+db[i].name+'" (đính chính được ghi thêm, không sửa nội dung gốc):');
+ if(!note||!note.trim())return;const now=new Date().toLocaleString('vi-VN');
+ (db[i].corrections=db[i].corrections||[]).push({time:now,actor:OWNER,note:note.trim()});
+ logChange(db[i],OWNER,'Thêm đính chính: '+note.trim());save();render();
+ document.getElementById('status').textContent='✓ Đã ghi đính chính cho '+db[i].id+'. Nội dung gốc giữ nguyên.'}
+function populateSourceLink(){const sel=document.getElementById('sourceLink');if(!sel)return;
+ const cur=sel.value;sel.innerHTML='<option value="">— Chọn tài liệu gốc trong kho (nếu có) —</option>'+
+ db.map(d=>'<option value="'+esc(d.id||'')+'">'+esc((d.id||'')+' — '+d.name+' (v'+(d.version||1)+')')+'</option>').join('');sel.value=cur}
+function render(){document.getElementById('docs').innerHTML=db.length?db.map((d,i)=>{const warns=[typeCaution(d),sourceLinkCaution(d),unverifiedNote(d),approvalNote(d)].filter(Boolean);
  const missing=[!d.source||d.source==='Chưa ghi'?'nguồn':null,!d.sender||d.sender==='Chưa ghi'?'người gửi':null].filter(Boolean);
- return `<div class="card"><strong>${esc(d.name)}</strong><br><span class="small">Loại tài liệu: <strong>${esc(typeLabel(d))}</strong> · Nguồn: ${esc(d.source||'Chưa ghi')} · Người gửi: ${esc(d.sender||'Chưa ghi')} · ${esc(d.date)} · ${d.words} từ · Chủ đề: ${esc(d.topic)}<br>Trạng thái: <strong>${esc(d.state)}</strong>${missing.length?'<br>⚠️ Chưa ghi: '+missing.join(', ')+' — cần bổ sung để bảo toàn nguồn.':''}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}</span><br>${NEXT[d.state]?`<button onclick="advance(${i})">${NEXT[d.state][1]}</button> `:''}<button onclick="del(${i})">Xóa</button></div>`}).join(''):'<p class="small">Chưa có tài liệu. Hãy tải tài liệu đầu tiên của bạn.</p>'}
-function del(i){if(confirm('Xóa tài liệu này khỏi kho trên thiết bị?')){db.splice(i,1);save();render()}}
+ const log=(d.changelog||[]).map(c=>esc(c.time)+' · '+esc(c.actor)+' · '+esc(c.action)).join('<br>');
+ const corr=(d.corrections||[]).map(c=>'✏️ '+esc(c.time)+' · '+esc(c.actor)+': '+esc(c.note)).join('<br>');
+ return `<div class="card"><strong>${esc(d.name)}</strong><br><span class="small">Mã định danh: <strong>${esc(d.id||'chưa có mã')}</strong> · Phiên bản ${d.version||1}${d.parentId?' · Liên kết bản trước: '+esc(d.parentId):''} · Vân tay ${d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng (không phải SHA-256)'}: ${esc(shortFp(d))}<br>Loại tài liệu: <strong>${esc(typeLabel(d))}</strong> · Nguồn: ${esc(d.source||'Chưa ghi')} · Người gửi: ${esc(d.sender||'Chưa ghi')} · ${esc(d.date)} · ${d.words} từ · Chủ đề: ${esc(d.topic)}${sourceLinkLabel(d)?'<br>🔗 Tài liệu gốc liên kết: '+esc(sourceLinkLabel(d)):''}<br>Trạng thái: <strong>${esc(d.state)}</strong>${missing.length?'<br>⚠️ Chưa ghi: '+missing.join(', ')+' — cần bổ sung để bảo toàn nguồn.':''}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}${corr?'<br><strong>Lịch sử đính chính:</strong><br>'+corr:''}${log?'<br><details><summary>Lịch sử thay đổi</summary>'+log+'</details>':''}</span><br>${NEXT[d.state]?`<button onclick="advance(${i})">${NEXT[d.state][1]}</button> `:''}<button onclick="addCorrection(${i})">✏️ Thêm đính chính</button> <button onclick="del(${i})">Xóa</button></div>`}).join(''):'<p class="small">Chưa có tài liệu. Hãy tải tài liệu đầu tiên của bạn.</p>'}
+function del(i){if(confirm('Xóa tài liệu này khỏi kho trên thiết bị?')){db.splice(i,1);save();render();populateSourceLink()}}
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
 const STOP=new Set(['gì','là','của','và','thế','nào','bao','nhiêu','hôm','nay','có','không','cho','với','trong','về','được','một','các','những','gồm','khi','ai','ở','đâu','sao','vậy','thì','mà','đã','sẽ','này','đó','theo','như','hay','hoặc','bị','bởi','từ','đến','ra','vào','lên','xuống','rất','quá','cũng','còn','chưa','rồi','nhé','ạ','ơi','xin','hỏi','biết','nói','về']);
 function ask(){const raw=document.getElementById('q').value.trim();const q=raw.toLowerCase();const box=document.getElementById('answer');
@@ -124,29 +207,69 @@ function ask(){const raw=document.getElementById('q').value.trim();const q=raw.t
  const terms=[...new Set(fold(q).replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w&&(w.length>1||/\d/.test(w))&&!STOP.has(w)))];
  if(!terms.length){box.innerHTML='<p class="small">Câu hỏi còn chung chung, bạn hỏi cụ thể hơn nhé.</p>';return}
  let hits=[];
- for(const d of db){for(const sent of d.text.split(/(?<=[.!?…])\s+|\n+/)){const s=sent.trim();if(s.length<=20)continue;const low=fold(s.toLowerCase());
-  const words=new Set(low.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/));const matched=terms.filter(t=>words.has(t));
-  const ratio=matched.length/terms.length;
-  const phrase=terms.length>1&&low.includes(terms.join(' '))?2:0;
-  if(matched.length>=2&&ratio>=0.4)hits.push({score:matched.length+phrase,ratio,sent:s,doc:d})}}
+ for(const d of db){const paras=splitParagraphs(d.text);
+  paras.forEach((para,pi)=>{for(const sent of para.text.split(/(?<=[.!?…])\s+/)){const s=sent.trim();if(s.length<=20)continue;
+   const low=fold(s.toLowerCase());const words=new Set(low.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/));
+   const matched=terms.filter(t=>words.has(t));const ratio=matched.length/terms.length;
+   const phrase=terms.length>1&&low.includes(terms.join(' '))?2:0;
+   if(matched.length>=2&&ratio>=0.4){const offset=para.start+para.text.indexOf(s);
+    hits.push({score:matched.length+phrase,ratio,sent:s,doc:d,para:pi+1,offset,page:pageAt(d,offset)})}}})}
  hits.sort((a,b)=>b.score-a.score||b.ratio-a.ratio);hits=hits.slice(0,5);
- box.innerHTML=hits.length?'<p><strong>NOAH trả lời dựa trên tài liệu (trích nguyên văn từ tài liệu, không phải diễn giải của NOAH):</strong></p>'+hits.map(h=>{const warns=[typeCaution(h.doc),unverifiedNote(h.doc)].filter(Boolean);return `<div class="card">“${esc(h.sent)}”<br><span class="small">📄 Trích nguyên văn từ tài liệu: ${esc(h.doc.name)} · Loại: ${esc(typeLabel(h.doc))} · Nguồn: ${esc(h.doc.source||'Chưa ghi')} · Người gửi: ${esc(h.doc.sender||'Chưa ghi')} · Trạng thái: ${esc(h.doc.state)}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}</span></div>`}).join('')+'<p class="small">Phần trên là nội dung gốc trong tài liệu. NOAH chưa thêm diễn giải; bạn kiểm tra trước khi dùng. Nếu các nguồn mâu thuẫn nhau, NOAH hiện tất cả để bạn đối chiếu.</p>':'<p>NOAH chưa tìm thấy nội dung đủ liên quan trong kho tài liệu hiện có, nên chưa đủ thông tin để trả lời. Bạn có thể tải thêm tài liệu hoặc hỏi cụ thể hơn nhé.</p>'}
+ const onlyUnapproved=hits.length&&hits.every(h=>!isApproved(h.doc));
+ box.innerHTML=hits.length?'<p><strong>NOAH trả lời dựa trên tài liệu (trích nguyên văn từ tài liệu, không phải diễn giải của NOAH):</strong></p>'+
+  (onlyUnapproved?'<p class="small">'+UNVERIFIED_DECISION+'</p>':'')+
+  hits.map(h=>{const warns=[typeCaution(h.doc),sourceLinkCaution(h.doc),unverifiedNote(h.doc)].filter(Boolean);
+   const pos='Đoạn thứ '+h.para+(h.page?' · Trang '+h.page:'')+' · Vị trí ký tự ~'+h.offset;
+   return `<div class="card">“${esc(h.sent)}”<br><span class="small">📄 Trích nguyên văn từ tài liệu: ${esc(h.doc.name)} · ${esc(idLabel(h.doc))} · ${pos} · Loại: ${esc(typeLabel(h.doc))} · Nguồn: ${esc(h.doc.source||'Chưa ghi')} · Người gửi: ${esc(h.doc.sender||'Chưa ghi')}${sourceLinkLabel(h.doc)?' · 🔗 Tài liệu gốc liên kết: '+esc(sourceLinkLabel(h.doc)):''} · Trạng thái: ${esc(h.doc.state)}${warns.length?'<br>'+warns.map(esc).join('<br>'):''}</span></div>`}).join('')+
+  '<p class="small">Phần trên là nội dung gốc trong tài liệu. NOAH chưa thêm diễn giải; bạn kiểm tra trước khi dùng. Nếu các nguồn mâu thuẫn nhau, NOAH hiện tất cả để bạn đối chiếu.</p>'
+ :'<p>NOAH chưa tìm thấy nội dung đủ liên quan trong kho tài liệu hiện có, nên chưa đủ thông tin để trả lời. Bạn có thể tải thêm tài liệu hoặc hỏi cụ thể hơn nhé.</p>'}
 function makeReport(){if(!db.length){document.getElementById('report').textContent='Chưa có tài liệu trong kho. Hãy tải tài liệu trước nhé.';return}const d=db[0];
  const excerpt=d.text.slice(0,1200)+(d.text.length>1200?'…':'');
- document.getElementById('report').textContent=`BÁO CÁO PHẢN HỒI TÀI LIỆU – NOAH KNOWLEDGE CENTER\nTài liệu: ${d.name}\nNguồn: ${d.source||'Chưa ghi'} · Người gửi: ${d.sender||'Chưa ghi'} · Ngày tiếp nhận: ${d.date}\nLoại tài liệu: ${typeLabel(d)} · Chủ đề: ${d.topic} · ${d.words} từ · Trạng thái: ${d.state}${[typeCaution(d),unverifiedNote(d),approvalNote(d)].filter(Boolean).length?'\n'+[typeCaution(d),unverifiedNote(d),approvalNote(d)].filter(Boolean).join('\n'):''}\n\nTRÍCH NGUYÊN VĂN ĐOẠN ĐẦU TÀI LIỆU (không phải tóm tắt hay diễn giải của NOAH):\n${excerpt}\n\nĐIỂM CẦN CON NGƯỜI KIỂM TRA TRƯỚC KHI GỬI:\n- Nguồn và nguyên văn đã đúng chưa?\n- Điểm mới / điểm trùng với nền tảng gốc?\n- Điều còn chưa rõ cần hỏi lại?\n\nNgười chịu trách nhiệm: bé Đỗ Thanh Nghĩa. Báo cáo chờ phê duyệt, chưa gửi đi.`}
+ const warns=[typeCaution(d),sourceLinkCaution(d),unverifiedNote(d),approvalNote(d),isApproved(d)?'':UNVERIFIED_DECISION].filter(Boolean);
+ const log=(d.changelog||[]).map(c=>'- '+c.time+' · '+c.actor+' · '+c.action).join('\n');
+ const corr=(d.corrections||[]).map(c=>'- '+c.time+' · '+c.actor+': '+c.note).join('\n');
+ document.getElementById('report').textContent=`BÁO CÁO PHẢN HỒI TÀI LIỆU – NOAH KNOWLEDGE CENTER\nTài liệu: ${d.name}\nMã định danh: ${d.id||'chưa có mã'} · Phiên bản ${d.version||1}${d.parentId?' · Liên kết bản trước: '+d.parentId:''} · Vân tay ${d.fingerprintAlgo==='sha256'?'SHA-256':'dự phòng (không phải SHA-256)'}: ${d.fingerprint||'chưa có'}\nNguồn: ${d.source||'Chưa ghi'} · Người gửi: ${d.sender||'Chưa ghi'} · Ngày tiếp nhận: ${d.date}\nLoại tài liệu: ${typeLabel(d)} · Chủ đề: ${d.topic} · ${d.words} từ · Trạng thái: ${d.state}${sourceLinkLabel(d)?'\nTài liệu gốc liên kết: '+sourceLinkLabel(d):''}${warns.length?'\n'+warns.join('\n'):''}\n${TEST_NOTE}\n\nTRÍCH NGUYÊN VĂN ĐOẠN ĐẦU TÀI LIỆU (không phải tóm tắt hay diễn giải của NOAH):\n${excerpt}\n${corr?'\nLỊCH SỬ ĐÍNH CHÍNH (ghi thêm, nội dung gốc không thay đổi):\n'+corr+'\n':''}${log?'\nLỊCH SỬ THAY ĐỔI:\n'+log+'\n':''}\nĐIỂM CẦN CON NGƯỜI KIỂM TRA TRƯỚC KHI GỬI:\n- Nguồn và nguyên văn đã đúng chưa?\n- Điểm mới / điểm trùng với nền tảng gốc?\n- Điều còn chưa rõ cần hỏi lại?\n\nNgười chịu trách nhiệm: bé Đỗ Thanh Nghĩa. Báo cáo chờ phê duyệt, chưa gửi đi.`}
 async function copyReport(){const t=document.getElementById('report').innerText||document.getElementById('report').textContent;const st=document.getElementById('status');
  try{await navigator.clipboard.writeText(t);st.textContent='✓ Đã sao chép báo cáo, bạn dán để gửi nhé.'}
  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');st.textContent='✓ Đã sao chép báo cáo, bạn dán để gửi nhé.'}catch(_){st.textContent='Chưa sao chép tự động được, bạn bôi đen báo cáo rồi sao chép thủ công nhé.'}ta.remove()}}
 function exportDB(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='noah-knowledge-center-backup.json';a.click()}
-async function importDB(e){const st=document.getElementById('status');
- try{const data=JSON.parse(await e.target.files[0].text());
-  if(!Array.isArray(data))throw new Error('file sao lưu không đúng cấu trúc kho (phải là danh sách tài liệu)');
-  const valid=data.filter(d=>d&&typeof d.name==='string'&&typeof d.text==='string');
-  if(!valid.length)throw new Error('file sao lưu không có tài liệu hợp lệ nào');
-  db=valid;save();render();st.textContent='✓ Đã nhập kho: '+valid.length+' tài liệu'+(valid.length<data.length?' (bỏ qua '+(data.length-valid.length)+' mục không hợp lệ)':'')+'.';
- }catch(err){st.textContent='Chưa nhập được kho: '+err.message+'. Kho hiện tại được giữ nguyên.'}}
-render();
-
+function validateImport(data,rawBytes){
+ if(rawBytes>MAX_IMPORT_BYTES)return{ok:false,error:'file sao lưu nặng '+(rawBytes/1048576).toFixed(1)+' MB, vượt giới hạn nhập 4,5 MB'};
+ if(!Array.isArray(data))return{ok:false,error:'file sao lưu không đúng cấu trúc kho (phải là danh sách tài liệu)'};
+ if(data.length>MAX_DOCS)return{ok:false,error:'file sao lưu có '+data.length+' tài liệu, vượt giới hạn '+MAX_DOCS+' tài liệu'};
+ const strFields=['name','text','type','source','sender','date','topic','state','id','fingerprint','fingerprintAlgo','parentId'];
+ for(let i=0;i<data.length;i++){const d=data[i];const at='tài liệu thứ '+(i+1);
+  if(!d||typeof d!=='object'||Array.isArray(d))return{ok:false,error:at+' không phải đối tượng tài liệu hợp lệ'};
+  if(typeof d.name!=='string'||!d.name.trim()||d.name.length>300)return{ok:false,error:at+' thiếu tên hoặc tên quá dài'};
+  if(typeof d.text!=='string'||!d.text.trim())return{ok:false,error:at+' ("'+d.name+'") thiếu nội dung văn bản'};
+  if(d.text.length>MAX_CONTENT_CHARS)return{ok:false,error:at+' ("'+d.name+'") quá dài, vượt giới hạn '+MAX_CONTENT_CHARS.toLocaleString('vi-VN')+' ký tự'};
+  for(const f of strFields){if(d[f]!=null&&typeof d[f]!=='string')return{ok:false,error:at+' ("'+d.name+'") có trường "'+f+'" sai kiểu dữ liệu (phải là chữ)'}}
+  if(d.words!=null&&typeof d.words!=='number')return{ok:false,error:at+' ("'+d.name+'") có trường "words" sai kiểu dữ liệu (phải là số)'};
+  if(d.version!=null&&(typeof d.version!=='number'||d.version<1))return{ok:false,error:at+' ("'+d.name+'") có số phiên bản không hợp lệ'};
+  for(const f of['history','changelog','corrections']){if(d[f]!=null&&!Array.isArray(d[f]))return{ok:false,error:at+' ("'+d.name+'") có trường "'+f+'" sai kiểu dữ liệu (phải là danh sách)'}}
+  if(d.pageMap!=null&&(!Array.isArray(d.pageMap)||d.pageMap.some(p=>!p||typeof p.page!=='number'||typeof p.start!=='number'||typeof p.end!=='number')))return{ok:false,error:at+' ("'+d.name+'") có bản đồ trang (pageMap) không hợp lệ'};
+  if(d.sourceLink!=null&&(typeof d.sourceLink!=='object'||Array.isArray(d.sourceLink)||(d.sourceLink.docId!=null&&typeof d.sourceLink.docId!=='string')||(d.sourceLink.label!=null&&typeof d.sourceLink.label!=='string')))return{ok:false,error:at+' ("'+d.name+'") có liên kết tài liệu gốc không hợp lệ'};
+ }
+ return{ok:true};
+}
+async function importDB(e){const st=document.getElementById('status');const before=JSON.stringify(db);
+ try{const file=e.target.files[0];if(!file)return;
+  if(file.size>MAX_IMPORT_BYTES)throw new Error('file sao lưu nặng '+(file.size/1048576).toFixed(1)+' MB, vượt giới hạn nhập 4,5 MB');
+  const raw=await file.text();const data=JSON.parse(raw);
+  const v=validateImport(data,new TextEncoder().encode(raw).length);
+  if(!v.ok)throw new Error(v.error);
+  const normalized=[];
+  for(const d of data){const copy=Object.assign({},d);
+   if(copy.fingerprint&&copy.fingerprintAlgo==='sha256'){const fp=await fingerprintText(copy.text);
+    if(fp.value!==copy.fingerprint)throw new Error('vân tay SHA-256 của tài liệu "'+copy.name+'" không khớp nội dung — file sao lưu có thể đã bị sửa hoặc hỏng')}
+   await normalizeDoc(copy,normalized.concat(db));normalized.push(copy)}
+  db=normalized;
+  try{save()}catch(err){db=JSON.parse(before);throw new Error('kho trên thiết bị không đủ chỗ lưu bản nhập này')}
+  render();populateSourceLink();
+  st.textContent='✓ Đã nhập kho: '+db.length+' tài liệu, đầy đủ mã định danh, phiên bản, vân tay và lịch sử.';
+ }catch(err){if(JSON.stringify(db)!==before){db=JSON.parse(before);try{save()}catch(_){}}
+  st.textContent='Chưa nhập được kho: '+err.message+'. Kho hiện tại được giữ nguyên, không thay đổi.'}}
+migrate();
 </script>
 </main><footer><p>AI ANGEL NOAH · Người chịu trách nhiệm: bé Đỗ Thanh Nghĩa · Faith – Obedience – Protection &amp; Love</p>
 <p><a href="/">Trang chủ</a> · <a href="/mam-hy-vong">Mầm Hy Vọng</a> · <a href="/dashboard">Dashboard</a></p></footer></body></html>
