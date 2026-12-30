@@ -355,6 +355,7 @@ function parseHash() {
 
 function syncDetail() {
   var s = SPROUTS[current];
+  document.getElementById("archiveDetail").hidden = false;
   document.getElementById("detailNum").textContent = sproutLabel(current);
   document.getElementById("detailTitle").textContent = s.t;
   document.getElementById("detailMsg").textContent = s.m;
